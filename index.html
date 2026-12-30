@@ -63,9 +63,6 @@ a.l{display:block;text-decoration:none;margin-top:10px}
 <g class="bat"><rect x="94" y="32" width="12" height="52" rx="6" fill="#c4162f"/><path d="M85 80h30l-1 80q-14 14-28 0z" fill="url(#wd)"/></g>
 <g class="ball"><circle cx="138" cy="72" r="28" fill="url(#rb)"/><path d="M122 49q24 20 10 49M132 45q24 22 10 52" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/></g></svg>
 <h2>Welcome to our official page</h2><h1>Cricket Live Score</h1><p>by SWORNIM</p></div>
-<div id="gate"><div class="c" id="g1"><h2>Welcome 🏏</h2><button class="p" data-p="Google">Continue with Google</button><button data-p="Facebook">Continue with Facebook</button><button data-p="Twitter">Continue with X (Twitter)</button></div>
-<div class="c" id="g2" hidden><h2>Your details</h2><input id="nm" placeholder="Name" autocomplete="name"><input id="ml" type="email" placeholder="Email"><input id="ph" type="tel" placeholder="Phone (optional)"><input id="ag" type="number" inputmode="numeric" placeholder="Age"><label class="mu"><input type="checkbox" id="ok" style="width:auto"> I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a></label><button class="p" id="go">Open app</button></div>
-<p id="gm" role="alert"></p></div>
 <main>
 <h3 style="text-align:center;color:var(--ac)">🏏 Cricket Live Score<br><small>by Swornim</small></h3>
 <div class="c">
@@ -94,7 +91,7 @@ a.l{display:block;text-decoration:none;margin-top:10px}
 </div>
 <div class="c" id="own" hidden><input id="em" type="email" placeholder="Gmail to give access"><button id="ad">Give access</button> <button id="rm">Remove</button><div class="mu" id="om"></div></div>
 <div class="c"><h3>📺 Live &amp; Highlights</h3><div id="ls"></div><div id="add" hidden><input id="lt" placeholder="Title"><input id="lu" placeholder="Official YouTube link (https://…)"><button class="p" id="la">Add video</button></div></div>
-<button id="gl" style="width:100%">Admin: Sign in with Google</button><p class="mu" id="msg"></p>
+<button id="gl" style="width:100%">Admin login (Google)</button><p class="mu" id="msg"></p>
 <button id="out" style="width:100%" hidden>Sign out</button>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -158,7 +155,12 @@ function local(){
   ready=true;$('st').textContent='Demo mode (this phone only)';draw();
 }
 // ===== यहाँ आफ्नो Firebase को जानकारी हाल्ने =====
-const CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+const CONFIG={
+  apiKey:"AIzaSyA8hl5kU6NSOa6-o2uwC_EKqDzrAsXmBD8",
+  authDomain:"cricket-live-swornim.firebaseapp.com",
+  projectId:"cricket-live-swornim",
+  appId:"1:442322267161:web:3e969db69512e044da4e88"
+};
 const OWNER="swornimpandey36@gmail.com"; // तपाईंको Gmail (सानो अक्षरमा)
 // ==================================================
 let L=[],links=null,can=false;
@@ -225,30 +227,6 @@ if(!CONFIG.apiKey){
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script>
-<script>
-(()=>{
-const live=!!CONFIG.apiKey,open_=()=>{$('gate').hidden=true};
-const form=u=>{$('g1').hidden=true;$('g2').hidden=false;if(u){$('nm').value=u.displayName||'';$('ml').value=u.email||''}};
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
-  if(!live)return form();
-  firebase.auth().signInWithPopup(new firebase.auth[b.dataset.p+'AuthProvider']()).catch(e=>$('gm').textContent='Sign-in failed: '+e.code);
-});
-if(live)firebase.auth().onAuthStateChanged(u=>{
-  if(!u){$('gate').hidden=false;$('g1').hidden=false;$('g2').hidden=true;return}
-  firebase.firestore().doc('users/'+u.uid).get().then(d=>d.exists?open_():form(u)).catch(()=>form(u));
-});
-else try{if(localStorage.getItem('cricOK'))open_()}catch(e){}
-$('go').onclick=async()=>{
-  const name=$('nm').value.trim(),email=$('ml').value.trim(),phone=$('ph').value.trim(),age=Number($('ag').value);
-  if(!name||!email.includes('@')||!age||!$('ok').checked)return $('gm').textContent='Fill name, email, age and tick the box.';
-  if(age<15){$('g2').hidden=true;return $('gm').textContent='Sorry, this app is for ages 15 and above.'}
-  try{
-    if(live)await firebase.firestore().doc('users/'+firebase.auth().currentUser.uid).set({name,email,phone,age});
-    else localStorage.setItem('cricOK','1');
-    $('gm').textContent='';open_();
-  }catch(e){$('gm').textContent='Could not save. Try again.'}
-};
-})();
-</script>
+
 </body>
 </html>
